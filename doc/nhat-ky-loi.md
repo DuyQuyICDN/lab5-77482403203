@@ -59,3 +59,6 @@ Smoke test chi gui yeu cau khi bo nhan ranh va resp_ready luon bang 1, nen khong
 - Tren dang song:
 - Gia thuyet:
 - Xac nhan:
+
+## Do phu chuc nang (buoc 5)
+Do phu: backpressure 133, yeu cau phai cho 5235, b[15]=1 146, co so 0 3, 0xFFFF x 0xFFFF 1

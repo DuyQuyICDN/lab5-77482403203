@@ -66,6 +66,13 @@ module tb_mul16;
     logic dang_tinh = 1'b0;
     int cho = 0;
 
+    int cov_bp = 0;
+    int cov_cho = 0;
+    int cov_b15 = 0;
+    int cov_zero = 0;
+    int cov_max = 0;
+
+
     always @(posedge clk) begin
         if (!rst) begin
             // A4: Kiem tra sau reset
@@ -105,7 +112,13 @@ module tb_mul16;
                 end
             end
 
-            // TODO (buoc 5): dem do phu
+            // Dem do phu
+            if (resp_valid && !resp_ready)
+                cov_bp = cov_bp + 1;
+
+            if (req_valid && !req_ready)
+                cov_cho = cov_cho + 1;
+
 
             // Nhan ket qua
             if (resp_valid && resp_ready) begin
@@ -127,6 +140,15 @@ module tb_mul16;
 
             // Nhan yeu cau
             if (req_valid && req_ready) begin
+                if (b[W-1])
+                    cov_b15 = cov_b15 + 1;
+
+                if (a == 0 || b == 0)
+                    cov_zero = cov_zero + 1;
+
+                if (a == {W{1'b1}} && b == {W{1'b1}})
+                    cov_max = cov_max + 1;
+
                 exp_q[wr % MAXQ] = {{W{1'b0}}, a} * {{W{1'b0}}, b};
                 wr = wr + 1;
                 cho = 0;
@@ -171,7 +193,16 @@ module tb_mul16;
             t = t + 1;
         end
 
-        // TODO (buoc 5): in do phu va bao loi neu thieu
+        $display("Do phu: backpressure %0d, yeu cau phai cho %0d, b[15]=1 %0d, co so 0 %0d, 0xFFFF x 0xFFFF %0d",
+                 cov_bp, cov_cho, cov_b15, cov_zero, cov_max);
+
+        if (cov_bp == 0 || cov_cho == 0 ||
+            cov_b15 == 0 || cov_zero == 0 ||
+            cov_max == 0) begin
+            errors = errors + 1;
+            $display("LOI: THIEU DO PHU");
+        end
+
 
         if (n_gui != N + 8) begin
             errors = errors + 1;
