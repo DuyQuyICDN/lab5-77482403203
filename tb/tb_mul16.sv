@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // =============================================================
-// Testbench Lab 5 cho mul16 - KHUNG. Sinh vien viet cac phan TODO
+// Testbench Lab 5 cho mul16 - Hoan chinh
 // theo tung buoc cua tai lieu Lab 5. Chay: make sim TB_TOP=tb_mul16
 // =============================================================
 module tb_mul16;
