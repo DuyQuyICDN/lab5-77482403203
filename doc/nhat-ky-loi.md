@@ -12,11 +12,13 @@
 
 | Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                                |                                          |
-| 2   |                                |                                          |
-| 3   |                                |                                          |
-| 4   |                                |                                          |
-| 5   |                                |                                          |
+| 1   | PASS (206/206) |                                          |
+| 2   | PASS (206/206) |                                          |
+| 3   | FAIL (91/206 sai) |                                          |
+| 4   | FAIL (204/206 sai) |                                          |
+| 5   | PASS (206/206) |                                          |
+
+Smoke test chi gui yeu cau khi bo nhan ranh va resp_ready luon bang 1, nen khong thu backpressure va yeu cau phai cho.
 
 ## Ban 1
 
